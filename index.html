@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Klinik Anda Subang Perdana – Saringan Program Pengurusan Berat Badan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0f2044;
+  --navy2: #1a3a6b;
+  --teal: #0d9488;
+  --teal-light: #ccfbf1;
+  --gold: #d97706;
+  --gold-light: #fef3c7;
+  --red: #C8102E;
+  --white: #ffffff;
+  --off: #f8fafc;
+  --grey: #f1f5f9;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--off);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{background:var(--navy);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.3);}
+.nav-brand{display:flex;align-items:center;gap:12px;color:white;}
+.nav-brand img{width:46px;height:46px;border-radius:50%;border:2px solid var(--teal);object-fit:cover;}
+.nav-brand-text{font-size:13px;font-weight:700;line-height:1.3;}
+.nav-brand-sub{font-size:11px;opacity:0.6;font-weight:400;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-wa{background:#25D366;color:white;font-size:12px;font-weight:700;padding:7px 14px;border-radius:20px;text-decoration:none;display:flex;align-items:center;gap:5px;}
+.nav-tag{background:var(--teal);color:white;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:600;}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#1e4d8c 100%);padding:70px 24px 60px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(13,148,136,0.2),transparent 70%);border-radius:50%;}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(200,16,46,0.15),transparent 70%);border-radius:50%;}
+.hero-inner{max-width:680px;margin:0 auto;position:relative;z-index:2;animation:fadeUp 0.8s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero img.logo{width:100px;height:100px;border-radius:50%;border:4px solid var(--teal);object-fit:cover;margin-bottom:20px;box-shadow:0 0 0 8px rgba(13,148,136,0.15),0 20px 40px rgba(0,0,0,0.4);}
+.hero-badge{display:inline-block;background:var(--teal);color:white;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 18px;border-radius:30px;margin-bottom:18px;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.9rem,5vw,3rem);color:white;line-height:1.2;margin-bottom:14px;}
+.hero h1 span{color:#5eead4;}
+.hero p{color:rgba(255,255,255,0.78);font-size:1rem;line-height:1.75;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto;}
+.btn-main{background:var(--teal);color:white;border:none;padding:16px 38px;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 25px rgba(13,148,136,0.45);letter-spacing:0.2px;font-family:'DM Sans',sans-serif;display:inline-block;text-decoration:none;}
+.btn-main:hover{background:#0f766e;transform:translateY(-2px);box-shadow:0 12px 35px rgba(13,148,136,0.55);}
+.hero-meta{margin-top:14px;font-size:12px;color:rgba(255,255,255,0.45);}
+
+/* GOOGLE RATING */
+.google-badge{margin-top:24px;display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.14);border-radius:16px;padding:13px 22px;}
+.google-badge .g-stars{color:#fbbf24;font-size:1.1rem;letter-spacing:1px;}
+.google-badge .g-score{color:white;font-weight:800;font-size:1.05rem;}
+.google-badge .g-sub{color:rgba(255,255,255,0.6);font-size:11px;margin-top:2px;}
+
+/* TRUST STRIP */
+.trust-strip{background:var(--teal);padding:13px 24px;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;}
+.trust-item{color:white;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;}
+
+/* WA CTA STRIP */
+.wa-strip{background:#25D366;padding:14px 24px;text-align:center;}
+.wa-strip a{color:white;text-decoration:none;font-weight:700;font-size:0.95rem;display:inline-flex;align-items:center;gap:8px;}
+
+/* GOOGLE RATING BAR */
+.g-bar{background:white;border-bottom:1px solid var(--border);padding:11px 24px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+.g-bar-stars{color:#f59e0b;font-size:0.95rem;letter-spacing:1px;}
+.g-bar a{font-size:12px;color:var(--navy2);font-weight:600;text-decoration:none;border:1px solid var(--navy2);padding:4px 12px;border-radius:20px;}
+
+/* DISCLAIMER BANNER */
+.disclaimer{background:var(--gold-light);border-left:4px solid var(--gold);padding:16px 24px;margin:0;}
+.disclaimer p{font-size:13px;color:#92400e;line-height:1.7;}
+.disclaimer strong{color:#78350f;}
+
+/* PROGRAMME CARDS */
+.prog-section{padding:60px 24px;background:var(--off);}
+.prog-section .container{max-width:860px;margin:0 auto;}
+.section-label{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.section-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--navy);margin-bottom:10px;line-height:1.3;}
+.section-desc{color:var(--muted);font-size:0.95rem;line-height:1.7;margin-bottom:36px;}
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:12px;}
+@media(max-width:600px){.prog-grid{grid-template-columns:1fr;}}
+.prog-card{border-radius:20px;padding:28px 24px;border:2px solid var(--border);background:white;transition:all 0.3s;position:relative;overflow:hidden;}
+.prog-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.prog-card.tier1::before{background:linear-gradient(90deg,var(--teal),#06b6d4);}
+.prog-card.tier2::before{background:linear-gradient(90deg,var(--gold),var(--red));}
+.prog-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.1);}
+.prog-card .card-ref{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:20px;display:inline-block;margin-bottom:12px;}
+.tier1 .card-ref{background:var(--teal-light);color:#0f766e;}
+.tier2 .card-ref{background:var(--gold-light);color:#92400e;}
+.prog-card h3{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--navy);margin-bottom:8px;}
+.prog-card .prog-class{font-size:12px;color:var(--muted);margin-bottom:14px;font-style:italic;}
+.prog-card ul{list-style:none;margin-bottom:16px;}
+.prog-card ul li{font-size:13px;color:var(--muted);padding:4px 0;display:flex;gap:8px;align-items:flex-start;line-height:1.5;}
+.prog-card ul li::before{content:'✓';color:var(--teal);font-weight:700;min-width:14px;}
+.tier2 ul li::before{color:var(--gold);}
+.prog-card .reg-badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.reg-badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:10px;background:var(--grey);color:var(--muted);}
+.prog-note{background:var(--grey);border-radius:12px;padding:14px 18px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.6;}
+
+/* QUIZ */
+#quiz-anchor{padding:60px 24px;background:linear-gradient(135deg,#f0fdf9,#ecfdf5);}
+#quiz-box{max-width:680px;margin:0 auto;background:white;border-radius:24px;padding:44px 40px;box-shadow:0 20px 60px rgba(0,0,0,0.08);}
+@media(max-width:580px){#quiz-box{padding:28px 18px;}}
+.q-header{display:flex;align-items:center;gap:12px;margin-bottom:24px;}
+.q-header img{width:42px;height:42px;border-radius:50%;border:2px solid var(--teal);object-fit:cover;}
+.q-header .qh-info small{font-size:11px;color:var(--muted);}
+.q-header .qh-info strong{display:block;font-size:13.5px;color:var(--navy);font-weight:700;}
+.q-count{font-size:13px;color:var(--teal);font-weight:700;margin-left:auto;}
+.prog-wrap{background:var(--grey);border-radius:10px;height:5px;margin-bottom:30px;overflow:hidden;}
+.prog-bar{height:100%;background:linear-gradient(90deg,var(--teal),#06b6d4);border-radius:10px;transition:width 0.5s ease;}
+.q-text{font-family:'DM Serif Display',serif;font-size:1.25rem;color:var(--navy);margin-bottom:22px;line-height:1.5;}
+.options{display:flex;flex-direction:column;gap:11px;}
+.opt-btn{background:var(--off);border:2px solid var(--border);border-radius:14px;padding:13px 17px;text-align:left;font-size:0.92rem;font-family:'DM Sans',sans-serif;color:var(--text);cursor:pointer;transition:all 0.22s;display:flex;align-items:center;gap:12px;font-weight:500;line-height:1.4;}
+.opt-btn:hover{border-color:var(--teal);background:#f0fdf9;color:var(--teal);}
+.opt-btn.selected{border-color:var(--teal);background:var(--teal-light);color:#0f766e;font-weight:700;}
+.opt-btn.red-flag{border-color:#fca5a5 !important;background:#fef2f2 !important;color:#b91c1c !important;}
+.opt-icon{font-size:1.2rem;min-width:26px;text-align:center;}
+.input-field{width:100%;border:2px solid var(--border);border-radius:14px;padding:13px 17px;font-size:0.95rem;font-family:'DM Sans',sans-serif;outline:none;color:var(--text);transition:border-color 0.3s;}
+.input-field:focus{border-color:var(--teal);}
+.input-hint{font-size:11.5px;color:var(--muted);margin-top:7px;}
+.privacy-note{background:#f0fdf9;border-radius:12px;padding:11px 15px;font-size:12px;color:#0f766e;margin-top:13px;display:flex;gap:8px;align-items:flex-start;}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:10px;}
+.btn-back{background:none;border:2px solid var(--border);border-radius:50px;padding:11px 22px;font-size:0.88rem;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:600;transition:all 0.2s;}
+.btn-back:hover{border-color:var(--navy);color:var(--navy);}
+.btn-next{background:var(--navy);color:white;border:none;border-radius:50px;padding:13px 30px;font-size:0.92rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all 0.3s;box-shadow:0 6px 20px rgba(15,32,68,0.3);flex:1;}
+.btn-next:hover{background:var(--navy2);transform:translateY(-1px);}
+.btn-next:disabled{opacity:0.38;cursor:not-allowed;transform:none;}
+.quiz-step{display:none;}
+.quiz-step.active{display:block;animation:fadeUp 0.38s ease;}
+
+/* RESULT */
+.result-wrap{text-align:center;animation:fadeUp 0.5s ease;}
+.result-icon{font-size:3.5rem;margin-bottom:14px;}
+.result-tier{display:inline-block;padding:6px 20px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px;}
+.tier-suitable{background:var(--teal-light);color:#0f766e;}
+.tier-premium{background:var(--gold-light);color:#92400e;}
+.tier-lifestyle{background:var(--grey);color:var(--muted);}
+.tier-unsuitable{background:#fee2e2;color:#b91c1c;}
+.result-title{font-family:'DM Serif Display',serif;font-size:1.55rem;color:var(--navy);margin-bottom:10px;}
+.result-desc{color:var(--muted);line-height:1.75;margin-bottom:20px;font-size:0.93rem;}
+.result-prog{border-radius:18px;padding:22px;margin-bottom:20px;text-align:left;}
+.result-prog.prog-teal{background:linear-gradient(135deg,#0f766e,#0d9488);}
+.result-prog.prog-gold{background:linear-gradient(135deg,#92400e,#d97706);}
+.result-prog.prog-grey{background:linear-gradient(135deg,#334155,#475569);}
+.result-prog h4{font-size:11px;letter-spacing:1.5px;opacity:0.7;text-transform:uppercase;color:white;margin-bottom:10px;}
+.result-prog .prog-name{font-family:'DM Serif Display',serif;font-size:1.2rem;color:white;margin-bottom:6px;}
+.result-prog .prog-ref{font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px;font-style:italic;}
+.result-prog ul{list-style:none;}
+.result-prog ul li{font-size:13px;color:rgba(255,255,255,0.88);padding:5px 0;display:flex;gap:8px;align-items:flex-start;}
+.result-prog ul li::before{content:'→';color:rgba(255,255,255,0.5);min-width:16px;}
+.disclaimer-result{background:#fef3c7;border-radius:14px;padding:16px 18px;font-size:12.5px;color:#78350f;line-height:1.7;margin-bottom:20px;text-align:left;}
+.disclaimer-result strong{color:#92400e;}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:9px;background:#25D366;color:white;border:none;border-radius:50px;padding:15px 32px;font-size:0.95rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:'DM Sans',sans-serif;transition:all 0.3s;box-shadow:0 8px 25px rgba(37,211,102,0.38);width:100%;margin-bottom:11px;}
+.btn-wa:hover{background:#1da851;transform:translateY(-2px);}
+.restart-link{font-size:13px;color:var(--muted);cursor:pointer;text-decoration:underline;}
+.restart-link:hover{color:var(--teal);}
+
+/* PROMO BANNER */
+.promo-banner{background:linear-gradient(135deg,var(--red),#9b1224);border-radius:16px;padding:18px 22px;margin-bottom:20px;text-align:center;position:relative;overflow:hidden;}
+.promo-banner::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;background:rgba(255,255,255,0.06);border-radius:50%;}
+.promo-banner .promo-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:6px;}
+.promo-banner .promo-title{font-family:'DM Serif Display',serif;font-size:1.4rem;color:white;margin-bottom:4px;}
+.promo-banner .promo-sub{font-size:12.5px;color:rgba(255,255,255,0.75);line-height:1.6;}
+.promo-banner .promo-badge{display:inline-block;background:white;color:var(--red);font-weight:800;font-size:1.6rem;padding:8px 18px;border-radius:12px;margin:10px 0 8px;}
+.promo-banner .promo-expire{font-size:11px;color:rgba(255,255,255,0.55);}
+
+/* PRICING CARD */
+.pricing-card{border-radius:18px;overflow:hidden;margin-bottom:20px;box-shadow:0 8px 30px rgba(0,0,0,0.1);}
+.pricing-header{padding:20px 22px;text-align:center;}
+.pricing-header.teal-h{background:linear-gradient(135deg,#0f766e,#0d9488);}
+.pricing-header.gold-h{background:linear-gradient(135deg,#92400e,#d97706);}
+.pricing-header .ph-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:6px;}
+.pricing-header .ph-name{font-family:'DM Serif Display',serif;font-size:1.15rem;color:white;margin-bottom:12px;}
+.pricing-header .ph-price-wrap{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+.pricing-header .ph-orig{font-size:1.1rem;color:rgba(255,255,255,0.5);text-decoration:line-through;}
+.pricing-header .ph-promo{font-size:2rem;font-weight:800;color:white;font-family:'DM Serif Display',serif;}
+.pricing-header .ph-promo-sub{font-size:11px;color:rgba(255,255,255,0.65);}
+.pricing-header .ph-month{font-size:12px;color:rgba(255,255,255,0.6);margin-top:4px;}
+.pricing-body{background:white;padding:20px 22px;}
+.pricing-body .pb-title{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.stat-row-result{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.stat-box{background:var(--off);border-radius:12px;padding:14px 12px;text-align:center;}
+.stat-box .sb-num{font-family:'DM Serif Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:3px;}
+.stat-box .sb-label{font-size:11px;color:var(--muted);line-height:1.4;}
+.teal-num{color:#0f766e;}
+.gold-num{color:#d97706;}
+.pricing-body ul{list-style:none;}
+.pricing-body ul li{font-size:13px;color:var(--muted);padding:5px 0;display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--border);}
+.pricing-body ul li:last-child{border-bottom:none;}
+.pricing-body ul li::before{content:'✓';color:var(--teal);font-weight:700;min-width:14px;}
+.gold-li::before{color:var(--gold) !important;}
+.pricing-note{font-size:11.5px;color:var(--muted);font-style:italic;margin-top:10px;text-align:center;}
+
+/* HOW IT WORKS */
+.hiw-section{padding:60px 24px;background:white;}
+.hiw-section .container{max-width:760px;margin:0 auto;}
+.steps-list{display:flex;flex-direction:column;gap:0;}
+.step-item{display:flex;gap:20px;align-items:flex-start;padding-bottom:30px;position:relative;}
+.step-item:last-child{padding-bottom:0;}
+.step-item:not(:last-child)::after{content:'';position:absolute;left:19px;top:42px;width:2px;height:calc(100% - 18px);background:linear-gradient(var(--teal),var(--navy2));}
+.step-num{width:40px;height:40px;border-radius:50%;background:var(--navy);color:white;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.88rem;flex-shrink:0;z-index:1;}
+.step-content h4{font-size:0.97rem;font-weight:700;color:var(--navy);margin-bottom:4px;}
+.step-content p{font-size:0.87rem;color:var(--muted);line-height:1.6;}
+
+/* FOOTER */
+footer{background:#071428;color:rgba(255,255,255,0.55);text-align:center;padding:32px 24px;font-size:12.5px;line-height:1.85;}
+footer strong{color:white;}
+footer a{color:#5eead4;text-decoration:none;}
+
+@media(max-width:480px){
+  .trust-strip{gap:18px;}
+  .q-nav{flex-direction:column-reverse;}
+  .btn-next,.btn-back{width:100%;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <img id="nav-logo" src="" alt="Klinik Anda">
+    <div>
+      <div class="nav-brand-text">Klinik Anda Subang Perdana</div>
+      <div class="nav-brand-sub">KPA Healthcare · 24 Jam</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">⚖️ Pengurusan Berat Badan</span>
+    <a href="https://wa.me/60198311768" target="_blank" class="nav-wa">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      019-831 1768
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <img id="hero-logo" src="" alt="Klinik Anda Subang Perdana" class="logo">
+    <div class="hero-badge">✦ Saringan Percuma ✦</div>
+    <h1>Adakah Anda Layak Untuk <span>Program Pengurusan Berat Badan Perubatan?</span></h1>
+    <p>Ambil saringan klinikal percuma kami. Berdasarkan profil kesihatan anda, kami akan cadangkan program yang sesuai untuk anda — tertakluk kepada penilaian penuh oleh doktor kami.</p>
+    <button class="btn-main" onclick="scrollToQuiz()">⚖️ Mula Saringan Percuma</button>
+    <div class="hero-meta">⏱ Hanya 3 minit &nbsp;·&nbsp; 🔒 Sulit &nbsp;·&nbsp; 👨‍⚕️ Panduan Klinikal</div>
+    <!-- Google Rating -->
+    <div class="google-badge">
+      <div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="g-stars">★★★★★</span>
+          <span class="g-score">5.0</span>
+        </div>
+        <div class="g-sub">Daripada <strong style="color:white;">433 ulasan</strong> di Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><span>🏥</span> Klinik Berlesen KKM</div>
+  <div class="trust-item"><span>💉</span> Program Perubatan Bertauliah</div>
+  <div class="trust-item"><span>🕐</span> Buka 24 Jam</div>
+  <div class="trust-item"><span>🔒</span> Data Anda Selamat</div>
+</div>
+
+<!-- WA STRIP -->
+<div class="wa-strip">
+  <a href="https://wa.me/60198311768" target="_blank">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Hubungi Kami: <strong>019-831 1768</strong> &nbsp;·&nbsp; Buka 24 Jam &nbsp;·&nbsp; Klinik Anda Subang Perdana
+  </a>
+</div>
+
+<!-- GOOGLE RATING BAR -->
+<div class="g-bar">
+  <span style="font-size:13px;color:var(--muted);font-weight:600;">Google Rating</span>
+  <span class="g-bar-stars">★★★★★</span>
+  <span style="font-weight:800;color:var(--navy2);">5.0</span>
+  <span style="color:#aaa;font-size:12px;">·</span>
+  <span style="font-size:12px;color:var(--muted);">Berdasarkan <strong style="color:var(--red);">433 ulasan</strong></span>
+  <a href="https://www.google.com/maps/search/Klinik+Anda+Subang+Perdana" target="_blank">Lihat Ulasan →</a>
+</div>
+
+<!-- COMPLIANCE DISCLAIMER -->
+<div class="disclaimer">
+  <p>⚠️ <strong>Notis Penting:</strong> Laman saringan ini adalah untuk tujuan <strong>pendidikan dan penilaian awal sahaja</strong>. Ia tidak merupakan preskripsi perubatan atau pengesyoran rawatan. Semua keputusan rawatan adalah tertakluk kepada penilaian klinikal penuh oleh doktor berlesen kami. Program pengurusan berat badan perubatan di klinik kami mematuhi garis panduan <strong>MOH Malaysia, FDA (AS) dan NPRA Malaysia</strong>.</p>
+</div>
+
+<!-- PROGRAMME INFO -->
+<section class="prog-section">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-label">Program Kami</div>
+      <h2 class="section-title">Dua Pendekatan Perubatan Terbukti</h2>
+      <p class="section-desc">Klinik Anda menawarkan dua program pengurusan berat badan berdasarkan bukti klinikal. Program yang sesuai ditentukan oleh doktor berdasarkan profil kesihatan anda.</p>
+    </div>
+    <div class="prog-grid">
+
+      <!-- TIER 1 -->
+      <div class="prog-card tier1">
+        <div class="card-ref">Program Agonis GLP-1</div>
+        <h3>Program Pengurusan Berat Badan Perubatan — Tahap 1</h3>
+        <p class="prog-class">Kelas Terapeutik: Agonis Reseptor GLP-1 (Glucagon-Like Peptide-1)</p>
+        <ul>
+          <li>Sesuai untuk BMI ≥ 27 dengan komorbiditi</li>
+          <li>Berkesan untuk kawalan gula darah & berat badan</li>
+          <li>Pilihan pertama untuk risiko kardiovaskular</li>
+          <li>Pemantauan berkala oleh doktor</li>
+        </ul>
+        <div class="reg-badges">
+          <span class="reg-badge">✓ FDA Approved</span>
+          <span class="reg-badge">✓ NPRA Registered</span>
+          <span class="reg-badge">✓ MOH Compliant</span>
+        </div>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="prog-card tier2">
+        <div class="card-ref">Program Dwi-Agonis GIP/GLP-1</div>
+        <h3>Program Pengurusan Berat Badan Perubatan — Tahap 2</h3>
+        <p class="prog-class">Kelas Terapeutik: Dwi-Agonis GIP/GLP-1 (Glucose-dependent Insulinotropic Polypeptide & GLP-1)</p>
+        <ul>
+          <li>Sesuai untuk BMI ≥ 30 atau BMI ≥ 27 + T2DM</li>
+          <li>Mekanisme dwi-tindakan — kesan lebih komprehensif</li>
+          <li>Pilihan untuk kes yang memerlukan kawalan lebih intensif</li>
+          <li>Pemantauan rapat & susulan doktor</li>
+        </ul>
+        <div class="reg-badges">
+          <span class="reg-badge">✓ FDA Approved 2023</span>
+          <span class="reg-badge">✓ NPRA Registered</span>
+          <span class="reg-badge">✓ MOH Compliant</span>
+        </div>
+      </div>
+
+    </div>
+    <p class="prog-note">⚕️ Nama jenama ubat tidak dinyatakan di sini mengikut garis panduan pengiklanan perubatan MOH Malaysia. Doktor kami akan menerangkan pilihan rawatan secara lengkap semasa konsultasi.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="hiw-section">
+  <div class="container">
+    <div class="section-label">Cara Ia Berfungsi</div>
+    <h2 class="section-title">Proses Mudah, Hasilnya Tepat</h2>
+    <p class="section-desc" style="margin-bottom:32px;">Saringan kami menggunakan kriteria klinikal yang sama yang digunakan oleh doktor untuk menilai kelayakan program.</p>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Masukkan Nombor WhatsApp</h4>
+          <p>Untuk kami hantar ringkasan profil anda dan maklumat program yang bersesuaian.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Jawab 9 Soalan Klinikal</h4>
+          <p>Soalan berdasarkan kriteria BMI, komorbiditi dan kontraindikasi mengikut garis panduan FDA & MOH.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Terima Cadangan Program Awal</h4>
+          <p>Sistem kami akan kenal pasti program yang mungkin sesuai berdasarkan profil anda.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Konsultasi dengan Doktor</h4>
+          <p>Doktor kami akan lakukan penilaian klinikal lengkap sebelum sebarang rawatan dimulakan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ SECTION -->
+<section id="quiz-anchor">
+  <div style="text-align:center;max-width:680px;margin:0 auto 32px;">
+    <div class="section-label">Saringan Percuma</div>
+    <h2 class="section-title">Profil Kesihatan Anda</h2>
+    <p class="section-desc">Jawab dengan jujur. Maklumat ini digunakan untuk cadangan program awal sahaja.</p>
+  </div>
+
+  <div id="quiz-box">
+
+    <!-- STEP 0: WhatsApp -->
+    <div class="quiz-step active" id="step-0">
+      <div class="q-header">
+        <img id="q-logo-0" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Langkah Pertama</strong></div>
+        <span class="q-count">0 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:0%"></div></div>
+      <p class="q-text">📱 Masukkan nombor WhatsApp anda untuk menerima cadangan program anda</p>
+      <input type="tel" id="wa-input" class="input-field" placeholder="Contoh: 0123456789" maxlength="12">
+      <p class="input-hint">Format: 01XXXXXXXX (tanpa +60 atau sengkang)</p>
+      <div class="privacy-note">🔒 <span>Nombor anda <strong>tidak akan dikongsi</strong> dengan pihak ketiga. Digunakan hanya untuk menghantar cadangan program dan maklumat konsultasi dari Klinik Anda.</span></div>
+      <div class="q-nav"><div></div>
+        <button class="btn-next" id="btn-start" onclick="startQuiz()">Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 1: BMI -->
+    <div class="quiz-step" id="step-1">
+      <div class="q-header">
+        <img id="q-logo-1" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 1 daripada 9</strong></div>
+        <span class="q-count">1 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:11%"></div></div>
+      <p class="q-text">Apakah anggaran BMI (Indeks Jisim Badan) anda semasa?<br><small style="font-size:0.78rem;color:var(--muted);">BMI = Berat (kg) ÷ Tinggi² (m²) &nbsp;·&nbsp; Contoh: 70kg ÷ 1.65² = 25.7</small></p>
+      <div class="options">
+        <button class="opt-btn" onclick="selectOpt(this,1,'below25',0)"><span class="opt-icon">✅</span> Kurang dari 25 (Berat normal)</button>
+        <button class="opt-btn" onclick="selectOpt(this,1,'25to27',1)"><span class="opt-icon">🟡</span> 25 – 27 (Sedikit berlebihan)</button>
+        <button class="opt-btn" onclick="selectOpt(this,1,'27to30',2)"><span class="opt-icon">🟠</span> 27 – 30 (Berat berlebihan)</button>
+        <button class="opt-btn" onclick="selectOpt(this,1,'30to35',3)"><span class="opt-icon">🔴</span> 30 – 35 (Obes Kelas I)</button>
+        <button class="opt-btn" onclick="selectOpt(this,1,'above35',4)"><span class="opt-icon">🔴</span> Lebih 35 (Obes Kelas II/III)</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(1)">← Kembali</button>
+        <button class="btn-next" id="btn-1" onclick="nextStep(1,2)" disabled>Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Diabetes -->
+    <div class="quiz-step" id="step-2">
+      <div class="q-header">
+        <img id="q-logo-2" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 2 daripada 9</strong></div>
+        <span class="q-count">2 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:22%"></div></div>
+      <p class="q-text">Adakah anda didiagnosis dengan Kencing Manis (Diabetes Mellitus Jenis 2 / T2DM)?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="selectOpt(this,2,'dm_yes',3)"><span class="opt-icon">✔️</span> Ya, saya ada T2DM / kencing manis</button>
+        <button class="opt-btn" onclick="selectOpt(this,2,'dm_pre',2)"><span class="opt-icon">⚠️</span> Pra-diabetes (gula darah sempadan tinggi)</button>
+        <button class="opt-btn" onclick="selectOpt(this,2,'dm_no',0)"><span class="opt-icon">❌</span> Tidak, gula darah normal</button>
+        <button class="opt-btn" onclick="selectOpt(this,2,'dm_unknown',1)"><span class="opt-icon">❓</span> Tidak pasti / belum pernah periksa</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(2)">← Kembali</button>
+        <button class="btn-next" id="btn-2" onclick="nextStep(2,3)" disabled>Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Blood Pressure -->
+    <div class="quiz-step" id="step-3">
+      <div class="q-header">
+        <img id="q-logo-3" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 3 daripada 9</strong></div>
+        <span class="q-count">3 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:33%"></div></div>
+      <p class="q-text">Adakah anda mengalami masalah Tekanan Darah Tinggi (Hipertensi)?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="selectOpt(this,3,'bp_yes',2)"><span class="opt-icon">✔️</span> Ya, saya ada hipertensi / sedang ambil ubat darah tinggi</button>
+        <button class="opt-btn" onclick="selectOpt(this,3,'bp_border',1)"><span class="opt-icon">⚠️</span> Sempadan tinggi (prehipertensi)</button>
+        <button class="opt-btn" onclick="selectOpt(this,3,'bp_no',0)"><span class="opt-icon">❌</span> Tidak, tekanan darah normal</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(3)">← Kembali</button>
+        <button class="btn-next" id="btn-3" onclick="nextStep(3,4)" disabled>Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Cholesterol -->
+    <div class="quiz-step" id="step-4">
+      <div class="q-header">
+        <img id="q-logo-4" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 4 daripada 9</strong></div>
+        <span class="q-count">4 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:44%"></div></div>
+      <p class="q-text">Bagaimana status kolesterol / lipid darah anda?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="selectOpt(this,4,'chol_yes',2)"><span class="opt-icon">✔️</span> Ya, saya ada dislipidemia / kolesterol tinggi</button>
+        <button class="opt-btn" onclick="selectOpt(this,4,'chol_border',1)"><span class="opt-icon">⚠️</span> Sempadan tinggi</button>
+        <button class="opt-btn" onclick="selectOpt(this,4,'chol_no',0)"><span class="opt-icon">❌</span> Normal</button>
+        <button class="opt-btn" onclick="selectOpt(this,4,'chol_unknown',0)"><span class="opt-icon">❓</span> Tidak pasti / belum pernah periksa</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(4)">← Kembali</button>
+        <button class="btn-next" id="btn-4" onclick="nextStep(4,5)" disabled>Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Cardiovascular -->
+    <div class="quiz-step" id="step-5">
+      <div class="q-header">
+        <img id="q-logo-5" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 5 daripada 9</strong></div>
+        <span class="q-count">5 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:55%"></div></div>
+      <p class="q-text">Adakah anda mempunyai sejarah masalah jantung atau kardiovaskular?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="selectOpt(this,5,'cv_yes',3)"><span class="opt-icon">❤️</span> Ya, sakit jantung / strok / penyakit kardiovaskular</button>
+        <button class="opt-btn" onclick="selectOpt(this,5,'cv_risk',2)"><span class="opt-icon">⚠️</span> Risiko tinggi (perokok, sejarah keluarga sakit jantung)</button>
+        <button class="opt-btn" onclick="selectOpt(this,5,'cv_no',0)"><span class="opt-icon">❌</span> Tiada sejarah masalah jantung</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(5)">← Kembali</button>
+        <button class="btn-next" id="btn-5" onclick="nextStep(5,6)" disabled>Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 6: Thyroid / MTC contraindication -->
+    <div class="quiz-step" id="step-6">
+      <div class="q-header">
+        <img id="q-logo-6" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 6 daripada 9</strong></div>
+        <span class="q-count">6 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:66%"></div></div>
+      <p class="q-text">⚠️ Soalan Penting: Adakah anda atau ahli keluarga terdekat mempunyai sejarah kanser tiroid (Medullary Thyroid Carcinoma / MTC) atau sindrom MEN2?</p>
+      <div class="options">
+        <button class="opt-btn red-flag" onclick="selectOpt(this,6,'thyroid_yes','CONTRAINDICATED')"><span class="opt-icon">🚫</span> Ya, ada sejarah kanser tiroid atau MEN2</button>
+        <button class="opt-btn" onclick="selectOpt(this,6,'thyroid_no',0)"><span class="opt-icon">✅</span> Tidak, tiada sejarah tersebut</button>
+        <button class="opt-btn" onclick="selectOpt(this,6,'thyroid_unknown',0)"><span class="opt-icon">❓</span> Tidak pasti</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(6)">← Kembali</button>
+        <button class="btn-next" id="btn-6" onclick="nextStep(6,7)" disabled>Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 7: Pancreatitis -->
+    <div class="quiz-step" id="step-7">
+      <div class="q-header">
+        <img id="q-logo-7" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 7 daripada 9</strong></div>
+        <span class="q-count">7 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:77%"></div></div>
+      <p class="q-text">⚠️ Adakah anda pernah didiagnosis dengan Pankreatitis (radang pankreas)?</p>
+      <div class="options">
+        <button class="opt-btn red-flag" onclick="selectOpt(this,7,'panc_yes','CONTRAINDICATED')"><span class="opt-icon">🚫</span> Ya, pernah ada pankreatitis</button>
+        <button class="opt-btn" onclick="selectOpt(this,7,'panc_no',0)"><span class="opt-icon">✅</span> Tidak pernah</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(7)">← Kembali</button>
+        <button class="btn-next" id="btn-7" onclick="nextStep(7,8)" disabled>Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 8: Pregnancy -->
+    <div class="quiz-step" id="step-8">
+      <div class="q-header">
+        <img id="q-logo-8" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 8 daripada 9</strong></div>
+        <span class="q-count">8 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:88%"></div></div>
+      <p class="q-text">⚠️ Adakah anda sedang hamil, merancang untuk hamil, atau sedang menyusu?</p>
+      <div class="options">
+        <button class="opt-btn red-flag" onclick="selectOpt(this,8,'preg_yes','CONTRAINDICATED')"><span class="opt-icon">🚫</span> Ya, hamil / merancang hamil / menyusu</button>
+        <button class="opt-btn" onclick="selectOpt(this,8,'preg_no',0)"><span class="opt-icon">✅</span> Tidak</button>
+        <button class="opt-btn" onclick="selectOpt(this,8,'preg_na',0)"><span class="opt-icon">➖</span> Tidak berkenaan (lelaki)</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(8)">← Kembali</button>
+        <button class="btn-next" id="btn-8" onclick="nextStep(8,9)" disabled>Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- STEP 9: Weight Loss Goal -->
+    <div class="quiz-step" id="step-9">
+      <div class="q-header">
+        <img id="q-logo-9" src="" alt="logo">
+        <div class="qh-info"><small>Klinik Anda Subang Perdana</small><strong>Soalan 9 daripada 9</strong></div>
+        <span class="q-count">9 / 9</span>
+      </div>
+      <div class="prog-wrap"><div class="prog-bar" style="width:100%"></div></div>
+      <p class="q-text">Berapakah sasaran penurunan berat badan anda?</p>
+      <div class="options">
+        <button class="opt-btn" onclick="selectOpt(this,9,'goal_5',1)"><span class="opt-icon">🎯</span> 5 – 10 kg (sederhana)</button>
+        <button class="opt-btn" onclick="selectOpt(this,9,'goal_15',2)"><span class="opt-icon">🎯</span> 10 – 20 kg (tinggi)</button>
+        <button class="opt-btn" onclick="selectOpt(this,9,'goal_20',3)"><span class="opt-icon">🎯</span> Lebih 20 kg (intensif)</button>
+        <button class="opt-btn" onclick="selectOpt(this,9,'goal_maintain',1)"><span class="opt-icon">⚖️</span> Kekalkan berat & kawal penyakit kronik</button>
+      </div>
+      <div class="q-nav">
+        <button class="btn-back" onclick="prevStep(9)">← Kembali</button>
+        <button class="btn-next" id="btn-9" onclick="showResult()" disabled>Lihat Cadangan Program →</button>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="quiz-step" id="step-result">
+      <div id="result-content" class="result-wrap"></div>
+    </div>
+
+  </div><!-- end quiz-box -->
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img id="footer-logo" src="" alt="Logo" style="width:56px;height:56px;border-radius:50%;border:2px solid var(--teal);object-fit:cover;margin-bottom:14px;">
+  <div><strong>Klinik Anda Subang Perdana</strong></div>
+  <div>KPA Healthcare · Buka 24 Jam</div>
+  <div style="margin-top:6px;">📍 Subang Perdana, Selangor</div>
+  <div style="margin-top:6px;"><a href="https://wa.me/60198311768">📱 WhatsApp: 019-831 1768</a></div>
+  <div style="margin-top:14px;font-size:11px;opacity:0.4;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7;">Laman saringan ini adalah untuk tujuan pendidikan sahaja dan tidak merupakan nasihat perubatan, diagnosis atau preskripsi. Program pengurusan berat badan perubatan tertakluk kepada penilaian klinikal lengkap oleh doktor berlesen. Semua nama ubat generik dan jenama adalah hak cipta pemilik masing-masing. © 2025 Klinik Anda Subang Perdana.</div>
+</footer>
+
+<script>
+// ── LOGO ──────────────────────────────────────────────────
+const LOGO_B64 = 'data:image/jpeg;base64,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';
+document.querySelectorAll('[id$="-logo"], [id^="q-logo"]').forEach(el => {
+  el.src = LOGO_B64;
+});
+
+// ── QUIZ STATE ────────────────────────────────────────────
+let answers = {}; // { stepNum: { key, score } }
+let waNumber = '';
+let contraindicated = false;
+
+function scrollToQuiz() {
+  document.getElementById('quiz-anchor').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showStep(id) {
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-' + id).classList.add('active');
+  document.getElementById('quiz-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function startQuiz() {
+  const val = document.getElementById('wa-input').value.trim();
+  if (!val || val.length < 9) { alert('Sila masukkan nombor WhatsApp yang sah.'); return; }
+  waNumber = val;
+  showStep(1);
+}
+
+function selectOpt(btn, step, key, score) {
+  btn.closest('.options').querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[step] = { key, score };
+  if (score === 'CONTRAINDICATED') contraindicated = true;
+  else if (answers[step]) { /* reset flag only if this step was previously flagged */ }
+  const nb = document.getElementById('btn-' + step);
+  if (nb) nb.disabled = false;
+}
+
+function nextStep(current, next) {
+  if (!answers[current]) return;
+  showStep(next);
+}
+
+function prevStep(current) {
+  contraindicated = false; // recalculate on result
+  showStep(current <= 1 ? 0 : current - 1);
+}
+
+// ── RESULT ENGINE ─────────────────────────────────────────
+function showResult() {
+  if (!answers[9]) return;
+
+  // Check contraindications
+  const contraindicatedSteps = [6, 7, 8];
+  const hasContra = contraindicatedSteps.some(s => answers[s] && answers[s].score === 'CONTRAINDICATED');
+
+  const bmiKey = answers[1]?.key || 'below25';
+  const dmScore = answers[2]?.score || 0;
+  const bpScore = answers[3]?.score || 0;
+  const cholScore = answers[4]?.score || 0;
+  const cvScore = answers[5]?.score || 0;
+
+  // BMI numeric weight
+  const bmiScore = { below25: 0, '25to27': 1, '27to30': 2, '30to35': 3, above35: 4 }[bmiKey] || 0;
+  const comorbidityScore = dmScore + bpScore + cholScore + cvScore;
+  const totalScore = bmiScore + comorbidityScore;
+
+  let resultHTML = '';
+
+  if (hasContra) {
+    // ── CONTRAINDICATED ──
+    resultHTML = `
+      <div class="result-icon">🚫</div>
+      <div class="result-tier tier-unsuitable">Perlu Penilaian Khas</div>
+      <h2 class="result-title">Program Ini Memerlukan Penilaian Tambahan</h2>
+      <p class="result-desc">Berdasarkan jawapan anda, terdapat faktor yang memerlukan penilaian klinikal lebih terperinci sebelum sebarang program boleh dicadangkan. Ini adalah untuk keselamatan anda.</p>
+      <div class="result-prog prog-grey">
+        <h4>Langkah Seterusnya</h4>
+        <p class="prog-name">Konsultasi Perubatan Segera</p>
+        <p class="prog-ref">Berdasarkan garis panduan FDA, NPRA & MOH Malaysia</p>
+        <ul>
+          <li>Sila berjumpa doktor kami untuk penilaian menyeluruh</li>
+          <li>Doktor akan semak rekod perubatan anda secara lengkap</li>
+          <li>Pilihan program alternatif mungkin tersedia selepas penilaian</li>
+          <li>Keselamatan pesakit adalah keutamaan kami</li>
+        </ul>
+      </div>`;
+  } else if (bmiScore <= 1 && comorbidityScore === 0) {
+    // ── LIFESTYLE / NOT ELIGIBLE ──
+    resultHTML = `
+      <div class="result-icon">🌿</div>
+      <div class="result-tier tier-lifestyle">Program Gaya Hidup</div>
+      <h2 class="result-title">Program Perubatan Mungkin Belum Diperlukan</h2>
+      <p class="result-desc">Berdasarkan profil anda, BMI anda berada dalam julat yang mungkin belum memenuhi kriteria klinikal untuk program pengurusan berat badan perubatan. Program perubahan gaya hidup mungkin lebih sesuai untuk anda pada ketika ini.</p>
+      <div class="result-prog prog-grey">
+        <h4>Cadangan Awal</h4>
+        <p class="prog-name">Program Pengurusan Gaya Hidup</p>
+        <p class="prog-ref">Berdasarkan garis panduan MOH Malaysia</p>
+        <ul>
+          <li>Pelan pemakanan sihat terkawal kalori</li>
+          <li>Program senaman berstruktur</li>
+          <li>Pemantauan berat badan berkala</li>
+          <li>Konsultasi nutrisi dengan doktor kami</li>
+        </ul>
+      </div>`;
+  } else if (bmiScore >= 3 || (bmiScore >= 2 && dmScore >= 3) || totalScore >= 7) {
+    // ── TIER 2: Dual-agonist pathway (Tirzepatide / Mounjaro) ──
+    resultHTML = `
+      <div class="result-icon">⭐</div>
+      <div class="result-tier tier-premium">Program Tahap 2 Dicadangkan</div>
+      <h2 class="result-title">Profil Anda Sesuai untuk Program Pengurusan Berat Badan Tahap 2</h2>
+      <p class="result-desc">Berdasarkan profil BMI dan komorbiditi anda, program dengan pendekatan yang lebih komprehensif mungkin lebih berkesan untuk mencapai sasaran berat badan dan kawalan penyakit kronik anda.</p>
+      <div class="result-prog prog-gold">
+        <h4>Cadangan Program Awal</h4>
+        <p class="prog-name">Program Pengurusan Berat Badan Perubatan — Tahap 2</p>
+        <p class="prog-ref">Kelas Terapeutik: Dwi-Agonis GIP/GLP-1 &nbsp;·&nbsp; Ref: FDA NDA 215866 (2023), NPRA Malaysia</p>
+        <ul>
+          <li>Mekanisme dwi-tindakan GIP + GLP-1 untuk kesan lebih luas</li>
+          <li>Berkesan untuk kawalan gula darah & penurunan berat badan secara serentak</li>
+          <li>Sesuai untuk BMI ≥ 30 atau BMI ≥ 27 + T2DM (kriteria FDA 2023)</li>
+          <li>Pemantauan rapat setiap 4 minggu oleh doktor</li>
+          <li>Pelan diet & senaman disesuaikan</li>
+        </ul>
+      </div>`;
+  } else {
+    // ── TIER 1: GLP-1 pathway (Semaglutide / Ozempic) ──
+    resultHTML = `
+      <div class="result-icon">✅</div>
+      <div class="result-tier tier-suitable">Program Tahap 1 Dicadangkan</div>
+      <h2 class="result-title">Profil Anda Sesuai untuk Program Pengurusan Berat Badan Tahap 1</h2>
+      <p class="result-desc">Berdasarkan profil BMI dan faktor kesihatan anda, program pengurusan berat badan perubatan tahap pertama mungkin sesuai untuk anda, tertakluk kepada penilaian penuh doktor.</p>
+      <div class="result-prog prog-teal">
+        <h4>Cadangan Program Awal</h4>
+        <p class="prog-name">Program Pengurusan Berat Badan Perubatan — Tahap 1</p>
+        <p class="prog-ref">Kelas Terapeutik: Agonis Reseptor GLP-1 &nbsp;·&nbsp; Ref: FDA NDA 213051 (2021), NPRA Malaysia</p>
+        <ul>
+          <li>Agonis GLP-1 — merangsang rasa kenyang & kawal selera makan</li>
+          <li>Terbukti berkesan untuk penurunan berat badan & kawalan kardiovaskular</li>
+          <li>Sesuai untuk BMI ≥ 27 dengan komorbiditi (kriteria FDA/MOH)</li>
+          <li>Pemantauan berkala setiap 4–8 minggu oleh doktor</li>
+          <li>Pelan nutrisi & aktiviti fizikal disokong</li>
+        </ul>
+      </div>`;
+  }
+
+  // ── PRICING & STATS & PROMO ──────────────────────────────
+  const waMsg = encodeURIComponent(`Salam, saya baru menjawab kuiz saringan program pengurusan berat badan di laman web Klinik Anda. Saya berminat dengan promosi 10% bulan pertama. Boleh saya tahu lebih lanjut dan buat temujanji?`);
+  const waSVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+
+  // Pricing & stats block — only show for eligible results
+  let pricingHTML = '';
+
+  if (!hasContra && !(bmiScore <= 1 && comorbidityScore === 0)) {
+
+    if (bmiScore >= 3 || (bmiScore >= 2 && dmScore >= 3) || totalScore >= 7) {
+      // TIER 2 PRICING — Dual agonist (Tirzepatide / Mounjaro range)
+      pricingHTML = `
+      <!-- PROMO BANNER -->
+      <div class="promo-banner">
+        <div class="promo-tag">🎉 Tawaran Eksklusif Pesakit Baru</div>
+        <div class="promo-title">Diskaun Bulan Pertama</div>
+        <div class="promo-badge">JIMAT 10%</div>
+        <div class="promo-sub">Tuntut diskaun ini semasa buat temujanji anda. Sebut kod: <strong style="color:white;">KANDA10</strong></div>
+        <div class="promo-expire">⏰ Tawaran terhad · Tertakluk kepada syarat</div>
+      </div>
+
+      <!-- PRICING CARD TIER 2 -->
+      <div class="pricing-card">
+        <div class="pricing-header gold-h">
+          <div class="ph-label">Program Dwi-Agonis GIP/GLP-1 — Tahap 2</div>
+          <div class="ph-name">Anggaran Kos Program Bulanan</div>
+          <div class="ph-price-wrap">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;justify-content:center;">
+                <span class="ph-orig">RM 1,100 – RM 1,400</span>
+                <span style="background:white;color:#92400e;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;">-10%</span>
+              </div>
+              <div class="ph-promo">RM 990 – RM 1,260</div>
+              <div class="ph-promo-sub">bulan pertama dengan kod <strong>KANDA10</strong></div>
+              <div class="ph-month">Bulan seterusnya: RM 1,100 – RM 1,400 / bulan</div>
+            </div>
+          </div>
+        </div>
+        <div class="pricing-body">
+          <div class="pb-title">📊 Keberkesanan Klinikal (Data Kajian)</div>
+          <div class="stat-row-result">
+            <div class="stat-box">
+              <div class="sb-num gold-num">~20%</div>
+              <div class="sb-label">Purata penurunan berat badan selepas 72 minggu <em>(Kajian SURMOUNT-1, NEJM 2022)</em></div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-num gold-num">~22 kg</div>
+              <div class="sb-label">Purata berat badan hilang dalam kajian klinikal fasa III</div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-num gold-num">3–5 kg</div>
+              <div class="sb-label">Jangkaan penurunan bulan pertama (dos permulaan)</div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-num gold-num">94%</div>
+              <div class="sb-label">Peserta kajian mencapai ≥5% penurunan berat badan</div>
+            </div>
+          </div>
+          <div class="pb-title">✅ Apa Yang Termasuk</div>
+          <ul>
+            <li class="gold-li">Penilaian klinikal awal oleh doktor (Konsultasi)</li>
+            <li class="gold-li">Preskripsi & ubat program bulan pertama</li>
+            <li class="gold-li">Susulan doktor setiap 4 minggu</li>
+            <li class="gold-li">Pelan pemakanan & aktiviti fizikal peribadi</li>
+            <li class="gold-li">Pemantauan kesan sampingan & penyesuaian dos</li>
+            <li class="gold-li">Sokongan WhatsApp dengan pasukan klinik</li>
+          </ul>
+          <p class="pricing-note">* Harga adalah anggaran sahaja. Harga tepat bergantung pada dos, tempoh rawatan & keperluan individu. Doktor akan bincang secara terperinci semasa konsultasi.</p>
+        </div>
+      </div>`;
+
+    } else {
+      // TIER 1 PRICING — GLP-1 (Semaglutide / Ozempic range)
+      pricingHTML = `
+      <!-- PROMO BANNER -->
+      <div class="promo-banner">
+        <div class="promo-tag">🎉 Tawaran Eksklusif Pesakit Baru</div>
+        <div class="promo-title">Diskaun Bulan Pertama</div>
+        <div class="promo-badge">JIMAT 10%</div>
+        <div class="promo-sub">Tuntut diskaun ini semasa buat temujanji anda. Sebut kod: <strong style="color:white;">KANDA10</strong></div>
+        <div class="promo-expire">⏰ Tawaran terhad · Tertakluk kepada syarat</div>
+      </div>
+
+      <!-- PRICING CARD TIER 1 -->
+      <div class="pricing-card">
+        <div class="pricing-header teal-h">
+          <div class="ph-label">Program Agonis GLP-1 — Tahap 1</div>
+          <div class="ph-name">Anggaran Kos Program Bulanan</div>
+          <div class="ph-price-wrap">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px;justify-content:center;">
+                <span class="ph-orig">RM 700 – RM 950</span>
+                <span style="background:white;color:#0f766e;font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;">-10%</span>
+              </div>
+              <div class="ph-promo">RM 630 – RM 855</div>
+              <div class="ph-promo-sub">bulan pertama dengan kod <strong>KANDA10</strong></div>
+              <div class="ph-month">Bulan seterusnya: RM 700 – RM 950 / bulan</div>
+            </div>
+          </div>
+        </div>
+        <div class="pricing-body">
+          <div class="pb-title">📊 Keberkesanan Klinikal (Data Kajian)</div>
+          <div class="stat-row-result">
+            <div class="stat-box">
+              <div class="sb-num teal-num">~15%</div>
+              <div class="sb-label">Purata penurunan berat badan selepas 68 minggu <em>(Kajian STEP-1, NEJM 2021)</em></div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-num teal-num">~15 kg</div>
+              <div class="sb-label">Purata berat badan hilang dalam kajian klinikal fasa III</div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-num teal-num">2–4 kg</div>
+              <div class="sb-label">Jangkaan penurunan bulan pertama (dos permulaan)</div>
+            </div>
+            <div class="stat-box">
+              <div class="sb-num teal-num">86%</div>
+              <div class="sb-label">Peserta kajian mencapai ≥5% penurunan berat badan</div>
+            </div>
+          </div>
+          <div class="pb-title">✅ Apa Yang Termasuk</div>
+          <ul>
+            <li>Penilaian klinikal awal oleh doktor (Konsultasi)</li>
+            <li>Preskripsi & ubat program bulan pertama</li>
+            <li>Susulan doktor setiap 4–8 minggu</li>
+            <li>Pelan pemakanan & aktiviti fizikal peribadi</li>
+            <li>Pemantauan kesan sampingan & penyesuaian dos</li>
+            <li>Sokongan WhatsApp dengan pasukan klinik</li>
+          </ul>
+          <p class="pricing-note">* Harga adalah anggaran sahaja. Harga tepat bergantung pada dos, tempoh rawatan & keperluan individu. Doktor akan bincang secara terperinci semasa konsultasi.</p>
+        </div>
+      </div>`;
+    }
+  }
+
+  resultHTML += pricingHTML;
+
+  resultHTML += `
+    <div class="disclaimer-result">
+      ⚠️ <strong>Peringatan Penting:</strong> Keputusan ini adalah <strong>cadangan awal sahaja</strong> berdasarkan maklumat yang anda berikan. Ia <strong>bukan preskripsi perubatan</strong>. Doktor kami akan melakukan penilaian klinikal lengkap termasuk pemeriksaan fizikal, ujian darah dan semakan sejarah perubatan sebelum sebarang program rawatan dicadangkan atau dimulakan. Data keberkesanan adalah berdasarkan kajian klinikal yang diterbitkan. Keputusan individu mungkin berbeza. Semua program mematuhi garis panduan <strong>MOH Malaysia, FDA (AS) dan NPRA Malaysia</strong>.
+    </div>
+    <a href="https://wa.me/60198311768?text=${waMsg}" target="_blank" class="btn-wa">
+      ${waSVG} Tuntut Diskaun 10% & Buat Temujanji
+    </a>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">📍 Klinik Anda Subang Perdana · Buka 24 Jam · 019-831 1768</p>
+    <span class="restart-link" onclick="restartQuiz()">↺ Cuba lagi dari mula</span>`;
+
+  document.getElementById('result-content').innerHTML = resultHTML;
+  showStep('result');
+}
+
+function restartQuiz() {
+  answers = {};
+  waNumber = '';
+  contraindicated = false;
+  document.getElementById('wa-input').value = '';
+  document.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('[id^="btn-"]').forEach(b => { if(b.id !== 'btn-start') b.disabled = true; });
+  document.getElementById('btn-start').disabled = true;
+  showStep(0);
+}
+
+// WhatsApp input gating
+document.getElementById('wa-input').addEventListener('input', function () {
+  document.getElementById('btn-start').disabled = this.value.trim().length < 9;
+});
+document.getElementById('btn-start').disabled = true;
+</script>
+</body>
+</html>
